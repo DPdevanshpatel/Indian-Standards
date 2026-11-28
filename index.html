@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IS Advisor – Find applicable Indian Standards for your tender</title>
+  <meta name="description" content="Upload a tender or RFP and get recommended Indian Standard (IS) codes with reasons and supporting clauses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">IS Advisor</a>
+    <nav aria-label="Primary">
+      <a href="index.html" aria-current="page">Analyse tender</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <section id="upload-section" aria-labelledby="upload-title">
+      <h1 id="upload-title">Find the Indian Standards your tender needs</h1>
+      <p class="lead">Upload a tender or RFP. We pick out the technical requirements and suggest matching IS codes, with the clauses that support each one.</p>
+
+      <form id="upload-form" novalidate>
+        <label class="dropzone" id="dropzone" for="file-input">
+          <span class="dropzone-title">Drop your tender here or choose a file</span>
+          <span class="dropzone-hint">PDF, DOCX or scanned PDF, up to 50 MB</span>
+          <input id="file-input" type="file" accept=".pdf,.docx" class="visually-hidden">
+        </label>
+        <p id="file-name" class="file-name" aria-live="polite"></p>
+        <p id="upload-error" class="error" role="alert" hidden></p>
+        <button class="btn btn-primary" id="analyse-btn" type="submit" disabled>Analyse tender</button>
+      </form>
+    </section>
+
+    <section id="progress-section" aria-labelledby="progress-title" hidden>
+      <h2 id="progress-title">Analysing your tender</h2>
+      <ol class="steps" id="steps" aria-live="polite"></ol>
+    </section>
+
+    <section id="review-section" aria-labelledby="review-title" hidden>
+      <h2 id="review-title">Check the requirements we found</h2>
+      <p class="lead">Edit or remove anything that looks wrong before we match standards.</p>
+      <ul class="req-list" id="req-list"></ul>
+      <button class="btn btn-primary" id="match-btn" type="button">Match standards</button>
+    </section>
+
+    <section id="report-section" aria-labelledby="report-title" hidden>
+      <div class="report-head">
+        <h2 id="report-title">Standards report</h2>
+        <div class="actions">
+          <button class="btn" id="print-btn" type="button">Download as PDF</button>
+          <button class="btn" id="reset-btn" type="button">Analyse another tender</button>
+        </div>
+      </div>
+      <p id="report-summary" class="summary"></p>
+      <div id="report-body"></div>
+      <p class="disclaimer">Recommendations support, and do not replace, review by a technical officer. Check each standard's current status on the BIS website before use.</p>
+    </section>
+  </main>
+</body>
+</html>
