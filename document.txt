@@ -1,0 +1,1543 @@
+# AI-Powered Indian Standards Recommendation Engine for Procurement Specifications
+
+## 1. Project Overview
+
+### 1.1 Project Title
+AI-Powered Recommendation Engine for Identifying Applicable Indian Standards (IS Codes) from Procurement Specifications.
+
+### 1.2 Introduction
+
+Government departments, procurement teams, and organizations regularly prepare tenders and Requests for Proposals (RFPs) containing technical specifications for materials, equipment, and services.
+
+These specifications often need to comply with relevant Indian Standards (IS Codes) published by the Bureau of Indian Standards (BIS).
+
+Finding the correct standards manually can be time-consuming. A procurement officer may need to read lengthy technical documents, identify important requirements, search through multiple standards, and determine which standards are applicable.
+
+This project proposes a web-based recommendation system that uses semantic search and vector embeddings to identify potentially relevant Indian Standards from procurement requirements.
+
+The system accepts a technical requirement or a text-based tender document, searches a curated Indian Standards database, and returns the most relevant standards with similarity scores, explanations, and supporting information where verified evidence is available.
+
+### 1.3 Problem Statement
+
+Manual identification of applicable Indian Standards from tender documents is:
+
+- Time-consuming.
+- Dependent on domain knowledge.
+- Difficult when requirements use different terminology from official standard titles.
+- Prone to overlooking relevant standards.
+- Difficult to perform consistently across large documents.
+
+There is a need for a system that can automatically identify technical requirements and retrieve relevant Indian Standards while providing understandable explanations and allowing human verification.
+
+### 1.4 Proposed Solution
+
+Develop a web application that:
+
+1. Accepts technical requirements as text or a text-based PDF/DOCX document.
+2. Extracts text from uploaded documents.
+3. Identifies technical requirements for user review.
+4. Converts the requirements into vector embeddings.
+5. Searches a vector database containing Indian Standard records.
+6. Retrieves the most relevant standards.
+7. Applies recommendation guardrails.
+8. Displays the top three recommendations with similarity scores and explanations.
+9. Allows an administrator to manage the standards catalogue.
+10. Records recommendation history and evaluation data.
+
+The system will act as a decision-support tool. It will not automatically certify compliance or replace an expert's judgement.
+
+---
+
+## 2. Project Objectives
+
+The primary objectives are:
+
+1. Automate the initial identification of relevant Indian Standards.
+2. Reduce the manual effort involved in searching standards.
+3. Implement semantic search using vector embeddings.
+4. Store and retrieve embeddings using Supabase pgvector.
+5. Provide explainable recommendations.
+6. Prevent unsupported or low-relevance recommendations.
+7. Evaluate recommendation quality using standard information-retrieval metrics.
+8. Deploy the application using free developer hosting services.
+9. Develop a maintainable and modular codebase.
+10. Demonstrate the system's performance through measurable experiments.
+
+---
+
+## 3. Project Scope
+
+### 3.1 Features Included
+
+| Feature | Description |
+|---|---|
+| Requirement input | User enters technical requirements |
+| Document upload | Upload text-based PDF and DOCX files |
+| Text extraction | Extract document content |
+| Requirement identification | Identify technical specifications and important terms |
+| Semantic search | Retrieve standards using vector similarity |
+| Top-3 recommendations | Display the three most relevant standards |
+| Explanation | Explain why each standard was retrieved |
+| Similarity score | Display the semantic similarity score |
+| Standards catalogue | Maintain Indian Standard records |
+| Admin management | Add, update, and deactivate records |
+| Recommendation history | Store previous searches and results |
+| Performance evaluation | Calculate recommendation and API metrics |
+| Cloud deployment | Deploy using Vercel, Render and Supabase |
+
+### 3.2 Features Excluded
+
+To keep the project achievable within a college-project timeline, the following are excluded:
+
+- OCR for scanned documents.
+- Automatic legal or regulatory compliance certification.
+- Processing thousands of documents simultaneously.
+- Multi-agent autonomous workflows.
+- Knowledge graphs.
+- Fine-tuning custom language models.
+- Automatic downloading of copyrighted BIS documents.
+- Automatic verification of every clause against the complete official standard.
+- Enterprise-scale monitoring and high availability.
+
+These can be considered future enhancements.
+
+---
+
+## 4. Technology Stack
+
+The following technology choices are final.
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| Frontend | HTML5 | Web page structure |
+| Styling | CSS3 | User interface design |
+| Frontend logic | Vanilla JavaScript | API communication and interactions |
+| Backend | Python FastAPI | Application APIs and business logic |
+| Embedding model | BAAI/bge-small-en-v1.5 | Semantic text embeddings |
+| Embedding runtime | FastEmbed | ONNX-based inference |
+| Vector database | Supabase pgvector | Store and search embeddings |
+| Database | Supabase PostgreSQL | Store standards, users and history |
+| Authentication | Supabase Auth | User and administrator authentication |
+| Document extraction | PyMuPDF and python-docx | PDF and DOCX text extraction |
+| API validation | Pydantic | Request and response validation |
+| Backend server | Uvicorn | Run FastAPI |
+| Frontend hosting | Vercel Hobby | Host frontend |
+| Backend hosting | Render Free Web Service | Host FastAPI |
+| Version control | Git and GitHub | Source code management |
+| Performance testing | Locust | Load testing |
+| Unit testing | Pytest | Backend testing |
+
+### 4.1 Why This Stack?
+
+The application is designed to run using accessible free developer services.
+
+- HTML, CSS and JavaScript keep frontend development simple.
+- FastAPI provides a lightweight Python backend.
+- FastEmbed uses an ONNX-based runtime instead of requiring a large PyTorch inference stack.
+- Supabase provides PostgreSQL and vector search in one managed service.
+- Vercel serves the static frontend.
+- Render hosts the backend API.
+- GitHub manages the source code and deployment workflow.
+
+The system does not require a paid LLM API to perform its core recommendation functionality.
+
+---
+
+## 5. System Architecture
+
+### 5.1 High-Level Architecture
+
+The application follows a three-layer architecture.
+
+**Layer 1: Presentation Layer**
+
+Technologies:
+- HTML
+- CSS
+- JavaScript
+
+Responsibilities:
+- User registration and login.
+- Requirement input.
+- Document upload.
+- Display extracted requirements.
+- Display recommendations.
+- Show similarity scores and explanations.
+- Display recommendation history.
+- Provide an admin interface.
+
+**Layer 2: Application Layer**
+
+Technology: Python FastAPI.
+
+Responsibilities:
+- Authenticate requests.
+- Validate user input.
+- Extract document text.
+- Identify technical requirements.
+- Generate embeddings.
+- Communicate with Supabase.
+- Apply recommendation rules.
+- Rank and format results.
+- Generate downloadable recommendation reports.
+- Record performance metrics.
+
+**Layer 3: Data Layer**
+
+Technology: Supabase PostgreSQL with pgvector.
+
+Responsibilities:
+- Store Indian Standard records.
+- Store standard descriptions and metadata.
+- Store vector embeddings.
+- Perform vector similarity searches.
+- Store user information and recommendation history.
+
+### 5.2 Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[User / Procurement Officer] --> B[Frontend: HTML CSS JavaScript]
+    B --> C[FastAPI Backend on Render]
+
+    C --> D[Authentication and Validation]
+    D --> E[Document Text Extraction]
+    E --> F[Requirement Processing]
+
+    F --> G[FastEmbed Model]
+    G --> H[384-Dimensional Embedding]
+
+    H --> I[Supabase pgvector]
+    I --> J[Similarity Search]
+
+    J --> K[Recommendation Guardrails]
+    K --> L[Ranking and Explanation]
+
+    L --> M[Recommendation Results]
+    M --> B
+
+    N[Administrator] --> O[Admin Interface]
+    O --> C
+    C --> P[Standards Catalogue in Supabase]
+```
+
+### 5.3 Application Hosting Architecture
+
+```mermaid
+flowchart TD
+    A[User Browser] --> B[Vercel Frontend]
+    B -->|HTTPS REST API| C[Render FastAPI Service]
+    C --> D[FastEmbed ONNX Model]
+    C --> E[Supabase PostgreSQL]
+    E --> F[pgvector Similarity Search]
+    E --> G[Standards Catalogue]
+    E --> H[Recommendation History]
+    I[GitHub Repository] --> B
+    I --> C
+```
+
+---
+
+## 6. Functional Requirements
+
+| ID | Requirement |
+|---|---|
+| FR-01 | The system shall allow users to submit technical requirements. |
+| FR-02 | The system shall support text-based PDF uploads. |
+| FR-03 | The system shall support DOCX uploads. |
+| FR-04 | The system shall extract readable text from uploaded documents. |
+| FR-05 | The system shall allow users to review extracted requirements. |
+| FR-06 | The system shall generate vector embeddings. |
+| FR-07 | The system shall search the Indian Standards database. |
+| FR-08 | The system shall return up to three relevant standards. |
+| FR-09 | The system shall display similarity scores. |
+| FR-10 | The system shall provide explanations based on stored metadata. |
+| FR-11 | The system shall reject or flag low-relevance results. |
+| FR-12 | The administrator shall be able to add and update standards. |
+| FR-13 | The system shall store recommendation history. |
+| FR-14 | The system shall provide performance evaluation functionality. |
+
+## 7. Non-Functional Requirements
+
+| Category | Requirement |
+|---|---|
+| Performance | Warm API p95 response time target below 10 seconds |
+| Reliability | Handle invalid requests without crashing |
+| Security | Protect administrator functions |
+| Scalability | Use modular services and managed database infrastructure |
+| Maintainability | Separate frontend, backend and database logic |
+| Usability | Provide understandable recommendation results |
+| Availability | Use hosted services with documented free-tier limitations |
+| Explainability | Show reasons and evidence for recommendations |
+| Resource usage | Target peak backend memory below 450 MB |
+
+---
+
+## 8. System Working: Complete Example
+
+Consider the following procurement requirement:
+
+**Input:**
+
+"Supply of Ordinary Portland Cement (OPC) of 43 Grade for general construction work, packed in 50 kg bags."
+
+### Step 1: User Input
+
+The procurement officer enters the requirement into the web application.
+
+The frontend sends the requirement to the FastAPI backend.
+
+### Step 2: Requirement Processing
+
+The backend cleans the text and identifies important technical information.
+
+Extracted terms:
+
+- Material: Cement
+- Cement type: Ordinary Portland Cement
+- Grade: 43 Grade
+- Application: General construction
+- Packaging: 50 kg bags
+
+The system retains the complete requirement as well as its extracted technical terms.
+
+### Step 3: Embedding Generation
+
+FastEmbed runs the BAAI/bge-small-en-v1.5 model.
+
+It converts the requirement into a vector containing 384 numerical dimensions.
+
+The vector represents the semantic meaning of the requirement.
+
+### Step 4: Vector Database Search
+
+The generated vector is sent to Supabase pgvector.
+
+The database compares it with stored standard embeddings using cosine distance.
+
+The database returns the most similar eligible standard records.
+
+### Step 5: Recommendation Guardrails
+
+The backend checks:
+
+- Whether the standard record has a valid IS code.
+- Whether its title and metadata are present.
+- Whether the standard is active.
+- Whether the similarity score passes the configured threshold.
+- Whether the top results are too close to distinguish reliably.
+
+### Step 6: Ranking
+
+The backend ranks eligible records by semantic similarity and returns up to three results.
+
+### Step 7: Results Display
+
+Example output:
+
+| Standard | Similarity | Explanation |
+|---|---:|---|
+| IS 8112 | 92% | Relevant to the specified OPC 43 Grade requirement |
+| IS 269 | 71% | Related to Ordinary Portland Cement; verify the exact grade and applicable edition |
+| IS 456 | 38% | Related to concrete construction rather than the cement grade itself |
+
+These values are illustrative, not measured model outputs. The catalogue records, titles, editions and applicability must be validated against official BIS sources before being used in the actual application.
+
+The interface must label these values as similarity scores, not accuracy percentages.
+
+### Step 8: User Verification
+
+The user reviews the recommendations and checks the available source information.
+
+The system does not declare that a tender is legally compliant merely because a standard was retrieved.
+
+---
+
+## 9. Data Flow Diagrams (DFD)
+
+DFDs describe how data moves through the application.
+
+### 9.1 DFD Level 0 – Context Diagram
+
+This diagram represents the entire application as one process.
+
+External entities:
+
+- Procurement Officer
+- Administrator
+
+Main process:
+
+- Indian Standards Recommendation System
+
+```mermaid
+flowchart LR
+    U[Procurement Officer]
+    A[Administrator]
+    S((0: Indian Standards Recommendation System))
+
+    U -->|Technical requirement / tender document| S
+    S -->|Recommended IS codes and report| U
+
+    A -->|Add or update standard records| S
+    S -->|Management confirmation and catalogue data| A
+```
+
+### 9.2 DFD Level 1 – Main Processes
+
+The system is divided into five major processes.
+
+**Processes:**
+
+1. Receive requirement.
+2. Extract and process text.
+3. Generate embeddings.
+4. Search standards database.
+5. Generate recommendations.
+
+**Data stores:**
+
+- D1: Indian Standards Database.
+- D2: Recommendation History.
+
+```mermaid
+flowchart TD
+    U[Procurement Officer]
+
+    P1((1.0 Receive Requirement))
+    P2((2.0 Extract and Process Text))
+    P3((3.0 Generate Embedding))
+    P4((4.0 Search Standards))
+    P5((5.0 Generate Recommendations))
+
+    D1[(D1: Indian Standards Database)]
+    D2[(D2: Recommendation History)]
+
+    U -->|Text / PDF / DOCX| P1
+    P1 --> P2
+    P2 -->|Processed requirements| P3
+    P3 -->|Requirement vector| P4
+    D1 -->|Standard records and vectors| P4
+    P4 -->|Candidate standards| P5
+    P5 -->|Save results| D2
+    P5 -->|Ranked IS codes and explanations| U
+```
+
+### 9.3 DFD Level 2 – Detailed Recommendation Process
+
+The recommendation process is expanded into smaller activities.
+
+```mermaid
+flowchart TD
+    A[Processed Technical Requirement]
+
+    P1((3.1 Clean Requirement))
+    P2((3.2 Generate Embedding))
+    P3((3.3 Execute Vector Search))
+    P4((3.4 Calculate Similarity))
+    P5((3.5 Apply Guardrails))
+    P6((3.6 Rank Results))
+    P7((3.7 Generate Explanation))
+
+    D1[(Standards and Embeddings Database)]
+
+    A --> P1
+    P1 --> P2
+    P2 --> P3
+    D1 --> P3
+    P3 --> P4
+    P4 --> P5
+    P5 --> P6
+    P6 --> P7
+    P7 --> B[Final Recommendations]
+```
+
+### 9.4 DFD Data Store Description
+
+| Data Store | Description |
+|---|---|
+| D1 | Contains IS codes, titles, descriptions, status, source references and embeddings |
+| D2 | Stores user searches, recommendations, timestamps and evaluation information |
+
+---
+
+## 10. Database Design
+
+The database will use Supabase PostgreSQL.
+
+The pgvector extension will provide vector storage and similarity search.
+
+### 10.1 Table: standards
+
+| Column | Data Type | Description |
+|---|---|---|
+| id | UUID | Primary key |
+| is_code | VARCHAR | Indian Standard code |
+| title | TEXT | Standard title |
+| description | TEXT | Standard description |
+| category | VARCHAR | Material or industry category |
+| technical_keywords | TEXT[] | Relevant technical keywords |
+| edition | VARCHAR | Edition or revision information |
+| status | VARCHAR | Active, withdrawn, superseded or under review |
+| source_url | TEXT | Official source reference |
+| embedding | VECTOR(384) | Semantic embedding |
+| created_at | TIMESTAMPTZ | Record creation time |
+| updated_at | TIMESTAMPTZ | Last update time |
+
+### 10.2 Table: recommendation_history
+
+| Column | Data Type | Description |
+|---|---|---|
+| id | UUID | Primary key |
+| user_id | UUID | User identifier |
+| requirement_text | TEXT | Submitted requirement |
+| result_count | INTEGER | Number of returned results |
+| decision | VARCHAR | Matches found, no confident match or review required |
+| processing_time_ms | INTEGER | Total processing time |
+| created_at | TIMESTAMPTZ | Request timestamp |
+
+### 10.3 Table: recommendation_results
+
+| Column | Data Type | Description |
+|---|---|---|
+| id | UUID | Primary key |
+| history_id | UUID | Related recommendation request |
+| standard_id | UUID | Related standard |
+| similarity_score | FLOAT | Vector similarity score |
+| rank | INTEGER | Recommendation rank |
+| explanation | TEXT | Generated explanation |
+
+### 10.4 Table: profiles
+
+| Column | Data Type | Description |
+|---|---|---|
+| id | UUID | References authenticated user |
+| full_name | TEXT | User's name |
+| role | VARCHAR | User or admin |
+| created_at | TIMESTAMPTZ | Creation timestamp |
+
+### 10.5 Vector Dimension
+
+The selected embedding model produces 384-dimensional embeddings.
+
+Therefore, the Supabase vector column must be:
+
+`VECTOR(384)`
+
+The same model and preprocessing configuration must be used when generating both catalogue embeddings and query embeddings.
+
+### 10.6 Initial Dataset
+
+The initial catalogue will contain approximately 20–50 carefully curated Indian Standard records.
+
+Each record must have:
+
+- Verified IS code.
+- Correct title.
+- Relevant description.
+- Category.
+- Current status.
+- Source reference.
+
+Do not populate the catalogue using invented standard titles or unverified mappings.
+
+---
+
+## 11. Vector Search and Recommendation Logic
+
+### 11.1 Embedding Model
+
+Selected model:
+
+`BAAI/bge-small-en-v1.5`
+
+Runtime:
+
+`FastEmbed`
+
+Embedding dimensions:
+
+`384`
+
+The model converts text into numerical vectors that represent semantic meaning.
+
+### 11.2 Processing Flow
+
+1. Receive technical requirement.
+2. Normalize text.
+3. Generate embedding using FastEmbed.
+4. Send the embedding to Supabase.
+5. Perform cosine similarity search.
+6. Retrieve candidate standards.
+7. Apply eligibility and similarity guardrails.
+8. Rank candidates.
+9. Generate explanations.
+10. Return the results.
+
+### 11.3 Similarity Calculation
+
+Cosine similarity measures how similar two vectors are in direction.
+
+Formula:
+
+cosine similarity = (A · B) / (||A|| × ||B||)
+
+Where:
+
+- A represents the requirement embedding.
+- B represents a standard embedding.
+- A · B is the dot product.
+- ||A|| and ||B|| are vector magnitudes.
+
+Higher similarity indicates greater semantic similarity.
+
+It does not guarantee that a standard is technically or legally applicable.
+
+### 11.4 Initial Recommendation Threshold
+
+Initial similarity threshold:
+
+`0.60`
+
+This is a starting value only. It must be calibrated using labelled validation data before final evaluation.
+
+The backend will use these rules:
+
+- If no eligible standard meets the threshold, return "No confident match".
+- If the top two results have a score difference below 0.03, flag the result as ambiguous.
+- If a standard is withdrawn or superseded, do not return it as an active recommendation.
+- If required metadata is missing, exclude the record.
+- Return no more than three recommendations.
+
+Thresholds must be configured centrally, not scattered throughout the codebase.
+
+### 11.5 Explanation Generation
+
+The project will use a deterministic explanation template rather than relying on an LLM.
+
+Example:
+
+"Recommended because the standard's description and technical keywords match the material and grade specified in the submitted requirement."
+
+Explanations must be based on stored metadata and actual matching fields.
+
+The system must not invent clause numbers, titles, or evidence.
+
+---
+
+## 12. Functional API Design
+
+FastAPI will expose REST APIs.
+
+Base URL:
+
+`/api/v1`
+
+### 12.1 API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /health | Check backend health |
+| POST | /recommendations/text | Submit text requirement |
+| POST | /recommendations/document | Upload PDF or DOCX |
+| GET | /recommendations/history | Retrieve user's search history |
+| GET | /standards | Retrieve standards catalogue |
+| GET | /standards/{id} | Retrieve standard details |
+| POST | /admin/standards | Add standard |
+| PUT | /admin/standards/{id} | Update standard |
+| DELETE | /admin/standards/{id} | Deactivate standard |
+| GET | /admin/metrics | Retrieve evaluation and usage metrics |
+
+### 12.2 Example Request
+
+POST `/api/v1/recommendations/text`
+
+```json
+{
+  "requirement": "43 Grade Ordinary Portland Cement for general construction work"
+}
+```
+
+### 12.3 Example Response
+
+```json
+{
+  "request_id": "req_001",
+  "decision": "matches_found",
+  "results": [
+    {
+      "is_code": "IS 8112",
+      "title": "Verified standard title",
+      "similarity_score": 0.92,
+      "rank": 1,
+      "explanation": "The standard metadata matches the specified cement grade."
+    }
+  ],
+  "processing_time_ms": 1250
+}
+```
+
+The example score and timing are illustrative.
+
+### 12.4 Error Responses
+
+The API should return appropriate HTTP status codes.
+
+| Status | Meaning |
+|---|---|
+| 200 | Successful request |
+| 400 | Invalid input |
+| 401 | Authentication required |
+| 403 | Insufficient permission |
+| 404 | Resource not found |
+| 413 | Uploaded file too large |
+| 415 | Unsupported file type |
+| 422 | Request validation failure |
+| 429 | Rate limit exceeded |
+| 500 | Internal server error |
+| 503 | Temporary service unavailable |
+
+---
+
+## 13. Frontend Design
+
+The frontend will be developed using plain HTML, CSS and JavaScript.
+
+### 13.1 Main Pages
+
+**1. Login Page**
+
+- Email and password fields.
+- Login button.
+- Registration link.
+
+**2. Dashboard**
+
+- Welcome message.
+- Requirement input area.
+- Upload document button.
+- Search button.
+- Previous searches.
+
+**3. Recommendation Results Page**
+
+- Original requirement.
+- Extracted technical requirements.
+- Recommended IS codes.
+- Similarity scores.
+- Explanation.
+- Standard status.
+- Source reference.
+
+**4. History Page**
+
+- Previous searches.
+- Search date.
+- Number of recommendations.
+- Ability to view previous results.
+
+**5. Admin Dashboard**
+
+- Add standard.
+- Edit standard.
+- Change status.
+- View catalogue.
+- View basic system metrics.
+
+### 13.2 Frontend Behaviour
+
+JavaScript will:
+
+1. Validate input.
+2. Send API requests using `fetch()`.
+3. Display loading indicators.
+4. Handle API errors.
+5. Render recommendation cards.
+6. Display no-match messages.
+7. Display request timing.
+
+The frontend must never contain Supabase service-role keys or other backend secrets.
+
+---
+
+## 14. Backend Codebase Structure
+
+The backend must follow a modular architecture.
+
+```text
+backend/
+│
+├── app/
+│   ├── main.py
+│   │
+│   ├── api/
+│   │   ├── routes/
+│   │   │   ├── health.py
+│   │   │   ├── recommendations.py
+│   │   │   ├── standards.py
+│   │   │   ├── history.py
+│   │   │   └── admin.py
+│   │
+│   ├── core/
+│   │   ├── config.py
+│   │   ├── security.py
+│   │   ├── logging.py
+│   │   └── exceptions.py
+│   │
+│   ├── schemas/
+│   │   ├── recommendation.py
+│   │   ├── standard.py
+│   │   └── user.py
+│   │
+│   ├── services/
+│   │   ├── document_service.py
+│   │   ├── text_processing_service.py
+│   │   ├── embedding_service.py
+│   │   ├── vector_search_service.py
+│   │   ├── recommendation_service.py
+│   │   ├── explanation_service.py
+│   │   └── metrics_service.py
+│   │
+│   ├── repositories/
+│   │   ├── standards_repository.py
+│   │   ├── history_repository.py
+│   │   └── user_repository.py
+│   │
+│   └── utils/
+│       ├── file_validation.py
+│       └── text_cleaning.py
+│
+├── tests/
+│   ├── test_health.py
+│   ├── test_recommendations.py
+│   ├── test_guardrails.py
+│   ├── test_document_extraction.py
+│   └── test_vector_search.py
+│
+├── scripts/
+│   ├── seed_standards.py
+│   └── benchmark.py
+│
+├── requirements.txt
+├── Dockerfile
+├── render.yaml
+├── .env.example
+└── README.md
+```
+
+### 14.1 Responsibilities of Important Modules
+
+`main.py`: Initializes FastAPI and registers routes.
+
+`embedding_service.py`: Loads the selected embedding model and generates vectors.
+
+`vector_search_service.py`: Communicates with Supabase and executes vector searches.
+
+`recommendation_service.py`: Applies thresholds, status filters, ambiguity checks and ranking.
+
+`document_service.py`: Extracts text from PDF and DOCX files.
+
+`explanation_service.py`: Generates explanations from stored metadata.
+
+`metrics_service.py`: Records request timings and recommendation metrics.
+
+`standards_repository.py`: Manages standards catalogue operations.
+
+This separation prevents database code, API code and recommendation logic from becoming mixed together.
+
+---
+
+## 15. Frontend Codebase Structure
+
+```text
+frontend/
+│
+├── index.html
+├── login.html
+├── dashboard.html
+├── history.html
+├── admin.html
+│
+├── css/
+│   ├── style.css
+│   ├── dashboard.css
+│   └── responsive.css
+│
+├── js/
+│   ├── config.js
+│   ├── api.js
+│   ├── auth.js
+│   ├── dashboard.js
+│   ├── recommendations.js
+│   ├── history.js
+│   └── admin.js
+│
+├── assets/
+│   ├── images/
+│   └── icons/
+│
+└── README.md
+```
+
+`api.js` will contain reusable functions for communicating with FastAPI.
+
+`config.js` will contain the public backend API base URL. It must not contain private credentials.
+
+---
+
+## 16. Security and Guardrails
+
+### 16.1 Input Validation
+
+- Accept only supported file types.
+- Validate file extensions and MIME types.
+- Enforce a maximum upload size of 5 MB.
+- Reject empty requirements.
+- Limit excessively long text input.
+- Sanitize extracted content before processing.
+
+### 16.2 Authentication
+
+- Use Supabase Auth for user authentication.
+- Validate authentication tokens on the backend.
+- Restrict administrator endpoints to authorized administrators.
+- Use database Row Level Security where appropriate.
+
+### 16.3 Secret Management
+
+Store sensitive values in Render environment variables.
+
+Examples:
+
+- SUPABASE_URL
+- SUPABASE_ANON_KEY
+- SUPABASE_SERVICE_ROLE_KEY
+- ALLOWED_ORIGINS
+
+The service-role key must remain exclusively on the backend.
+
+### 16.4 Recommendation Guardrails
+
+| Guardrail | Implementation |
+|---|---|
+| Catalogue restriction | Return only records stored in the database |
+| Standard status | Exclude withdrawn and superseded records from active recommendations |
+| Metadata validation | Require verified code and title |
+| Similarity threshold | Apply calibrated minimum similarity |
+| Ambiguity detection | Flag very close top results |
+| No-match handling | Return no confident match when appropriate |
+| Explanation control | Generate explanations from stored fields |
+| Human verification | Clearly communicate that recommendations require expert review |
+
+### 16.5 Document Security
+
+- Process uploads temporarily.
+- Do not execute uploaded content.
+- Do not expose uploaded files publicly.
+- Avoid logging full tender documents.
+- Delete temporary files after processing.
+- Do not store complete copyrighted standards without permission.
+
+---
+
+## 17. Deployment Architecture
+
+The application will be deployed using free developer hosting services.
+
+### 17.1 Fixed Deployment Stack
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel Hobby |
+| Backend | Render Free Web Service |
+| Database | Supabase Free |
+| Vector search | Supabase pgvector |
+| Source code | GitHub |
+
+### 17.2 Deployment Diagram
+
+```mermaid
+flowchart TD
+    U[User Browser]
+
+    V[Vercel: Static Frontend]
+    R[Render: FastAPI Backend]
+    M[FastEmbed Model]
+    S[Supabase PostgreSQL]
+    P[Supabase pgvector]
+
+    G[GitHub Repository]
+
+    U --> V
+    V -->|HTTPS API Calls| R
+    R --> M
+    R --> S
+    S --> P
+
+    G -->|Frontend Deployment| V
+    G -->|Backend Deployment| R
+```
+
+### 17.3 Frontend Deployment on Vercel
+
+Steps:
+
+1. Push the project to GitHub.
+2. Log in to Vercel.
+3. Import the GitHub repository.
+4. Set the frontend directory as the project root.
+5. Configure the deployment settings for a static HTML project.
+6. Add the backend API URL as a frontend environment variable or build-time configuration.
+7. Deploy.
+8. Copy the generated Vercel URL.
+9. Add the Vercel origin to the backend CORS configuration.
+
+### 17.4 Backend Deployment on Render
+
+Steps:
+
+1. Push the backend code to GitHub.
+2. Create a Render Web Service.
+3. Connect the GitHub repository.
+4. Select the backend directory.
+5. Configure the Python runtime.
+6. Set the build command:
+
+`pip install -r requirements.txt`
+
+7. Set the start command:
+
+`uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+
+8. Configure environment variables.
+9. Deploy.
+10. Verify the `/health` endpoint.
+11. Configure the frontend origin in CORS.
+
+The backend must load the embedding model once during application startup rather than downloading or initializing it for every request.
+
+### 17.5 Supabase Setup
+
+Steps:
+
+1. Create a Supabase project.
+2. Enable the pgvector extension.
+3. Create the required tables.
+4. Create the vector column using `VECTOR(384)`.
+5. Create the similarity-search SQL function.
+6. Configure database access policies.
+7. Add the database connection details to Render.
+8. Insert verified standard records.
+9. Generate and store embeddings.
+
+### 17.6 Free-Tier Limitations
+
+The architecture is suitable for a college demonstration, but free hosting has limitations.
+
+**Render Free:**
+- Limited memory and CPU.
+- Backend may sleep after inactivity.
+- Cold starts can take a significant amount of time.
+- Local filesystem is not persistent.
+
+**Supabase Free:**
+- Database and storage quotas apply.
+- Inactive projects may be paused.
+- Database capacity is limited.
+
+**Vercel Hobby:**
+- Intended for personal and non-commercial usage.
+- Usage and deployment limits apply.
+
+The application must not depend on local backend files for permanent storage.
+
+### 17.7 Cold-Start Handling
+
+When Render has been inactive, the first request may take longer.
+
+The frontend must:
+
+1. Display a clear loading message.
+2. Avoid allowing repeated duplicate submissions.
+3. Handle timeout and connection errors.
+4. Allow the user to retry.
+5. Distinguish a temporary backend startup problem from an actual recommendation failure.
+
+Cold-start measurements must be reported separately from normal warm-request measurements.
+
+---
+
+## 18. Model Configuration and Management
+
+### 18.1 Selected Model
+
+Model:
+
+`BAAI/bge-small-en-v1.5`
+
+Runtime:
+
+`FastEmbed`
+
+Purpose:
+
+Convert technical requirements and standard descriptions into semantic vector representations.
+
+### 18.2 Model Loading
+
+The model must be initialized once when the backend starts.
+
+The model should be included in the deployment container or downloaded during the image build so normal user requests do not repeatedly download it.
+
+### 18.3 Model Consistency
+
+The same model must be used for:
+
+- Initial standards ingestion.
+- Updating standard descriptions.
+- User requirement embedding generation.
+- Evaluation and benchmarking.
+
+The model name, version and embedding dimensions must be documented.
+
+If the embedding model changes, all existing standard embeddings must be regenerated before the new model is used for retrieval.
+
+### 18.4 Embedding Pipeline
+
+**Standards ingestion:**
+
+Standard metadata → Text normalization → Embedding model → 384-dimensional vector → Supabase.
+
+**User search:**
+
+User requirement → Text normalization → Embedding model → 384-dimensional vector → Supabase vector search.
+
+### 18.5 No LLM Dependency
+
+The core recommendation engine does not depend on a generative LLM.
+
+Semantic retrieval is performed through embeddings and vector search.
+
+Explanations are generated using templates and stored metadata.
+
+This reduces cost, latency and the risk of invented technical information.
+
+---
+
+## 19. Performance Evaluation
+
+The system must demonstrate measurable performance rather than simply showing that recommendations appear on screen.
+
+Evaluation will be divided into:
+
+1. Recommendation quality.
+2. Application performance.
+3. Reliability and guardrail effectiveness.
+
+### 19.1 Recommendation Evaluation Dataset
+
+Create a labelled dataset of 60 technical requirements.
+
+| Dataset Category | Number |
+|---|---:|
+| Requirements with known relevant standards | 40 |
+| Ambiguous requirements | 10 |
+| Requirements with no suitable catalogue match | 10 |
+| Total | 60 |
+
+Split the dataset:
+
+- Calibration set: 20 requirements.
+- Final test set: 40 requirements.
+
+The final test set must remain untouched during threshold calibration.
+
+Each example must have expected relevant standards and be reviewed by someone knowledgeable about the applicable standards.
+
+### 19.2 Recommendation Metrics
+
+**1. Top-1 Accuracy**
+
+Measures how often the first recommendation is correct.
+
+**2. Precision@3**
+
+Measures the proportion of returned top-three recommendations that are relevant.
+
+**3. Recall@3**
+
+Measures how many known relevant standards appear within the top three results.
+
+**4. Mean Reciprocal Rank (MRR)**
+
+Measures how highly the first relevant standard appears in the ranked results.
+
+**5. No-Match False Recommendation Rate**
+
+Measures how often the system returns recommendations for requirements that have no suitable match in the catalogue.
+
+**6. Withdrawn-Standard Leakage**
+
+Measures how often withdrawn or superseded standards appear as active recommendations.
+
+### 19.3 Target Values
+
+| Metric | Initial Target |
+|---|---:|
+| Top-1 accuracy | ≥70% |
+| Precision@3 | ≥75% |
+| Recall@3 | ≥85% |
+| MRR | ≥0.70 |
+| No-match false recommendation rate | ≤10% |
+| Withdrawn-standard leakage | 0 |
+
+These are proposed acceptance targets, not actual results. The project report must show measured values.
+
+### 19.4 Application Performance Metrics
+
+| Metric | Target |
+|---|---|
+| Warm API p95 response time | Under 10 seconds |
+| Cold-start response time | Measure separately; initial target under 90 seconds |
+| Peak backend memory | Below 450 MB |
+| Warm-request error rate | Below 2% during the benchmark |
+| Successful API requests | At least 98% during the benchmark |
+
+### 19.5 Latency Breakdown
+
+Record the following for each request:
+
+- Document extraction time.
+- Text preprocessing time.
+- Embedding generation time.
+- Supabase vector search time.
+- Recommendation processing time.
+- Total API response time.
+
+Example log:
+
+```json
+{
+  "request_id": "req_001",
+  "model": "BAAI/bge-small-en-v1.5",
+  "embedding_time_ms": 320,
+  "vector_search_time_ms": 85,
+  "total_time_ms": 1250,
+  "results_count": 3,
+  "decision": "matches_found",
+  "http_status": 200
+}
+```
+
+The numbers are illustrative.
+
+### 19.6 Load Testing
+
+Use Locust for basic performance testing.
+
+Test scenarios:
+
+1. One user submitting requirements.
+2. Three simultaneous users.
+3. Repeated recommendation requests.
+4. Invalid document uploads.
+5. Backend cold-start requests.
+
+Do not claim that the system supports high concurrency unless it has actually been tested.
+
+### 19.7 Performance Dashboard
+
+The admin dashboard should show:
+
+- Total recommendation requests.
+- Successful requests.
+- Failed requests.
+- Average response time.
+- p95 response time.
+- Average embedding time.
+- Average vector search time.
+- No-match decisions.
+- Recommendation counts.
+
+The dashboard should display measured values, not hardcoded performance claims.
+
+---
+
+## 20. Testing Strategy
+
+### 20.1 Unit Testing
+
+Use Pytest.
+
+Test:
+
+- Text normalization.
+- Document extraction.
+- Embedding generation.
+- Similarity calculation.
+- Threshold logic.
+- Standard status filtering.
+- Ambiguity detection.
+- Explanation generation.
+
+### 20.2 API Testing
+
+Test:
+
+- Valid text input.
+- Empty input.
+- Oversized documents.
+- Unsupported file types.
+- Missing authentication.
+- Unauthorized administrator access.
+- Database connection failure.
+- No-match requirements.
+
+### 20.3 Integration Testing
+
+Verify:
+
+- FastAPI communicates with Supabase.
+- Embeddings are generated correctly.
+- Vector search returns valid records.
+- Recommendation history is stored.
+- Frontend displays API responses correctly.
+
+### 20.4 Acceptance Testing
+
+The project will be accepted when:
+
+- A user can submit a requirement.
+- The system generates an embedding.
+- Supabase retrieves relevant standard records.
+- Guardrails filter unsuitable results.
+- The interface displays ranked recommendations.
+- No-match requirements are handled correctly.
+- Admin can update the catalogue.
+- The deployed application passes its basic tests.
+- Evaluation metrics can be calculated and reported.
+
+---
+
+## 21. Error Handling
+
+The system must handle common failures.
+
+| Scenario | Expected Behaviour |
+|---|---|
+| Empty requirement | Show validation error |
+| Unsupported file | Reject upload |
+| Scanned PDF with no extractable text | Explain that OCR is not supported |
+| No relevant standard | Display no confident match |
+| Supabase unavailable | Return temporary service error |
+| Embedding generation failure | Return controlled error |
+| Invalid authentication | Reject request |
+| Unauthorized admin action | Return 403 |
+| Backend cold start | Display loading and retry guidance |
+
+---
+
+## 22. Implementation Roadmap
+
+### Phase 1: Project Setup
+
+- Create GitHub repository.
+- Create frontend and backend folders.
+- Initialize FastAPI.
+- Create basic HTML pages.
+- Configure environment variables.
+
+### Phase 2: Database Setup
+
+- Create Supabase project.
+- Enable pgvector.
+- Create database tables.
+- Insert initial verified standard records.
+
+### Phase 3: Embedding Pipeline
+
+- Install FastEmbed.
+- Load BAAI/bge-small-en-v1.5.
+- Generate standard embeddings.
+- Store embeddings in Supabase.
+
+### Phase 4: Recommendation Engine
+
+- Implement text processing.
+- Generate requirement embeddings.
+- Implement vector search.
+- Implement ranking.
+- Add guardrails.
+- Generate explanations.
+
+### Phase 5: Frontend Integration
+
+- Implement dashboard.
+- Add text input.
+- Add document upload.
+- Connect APIs.
+- Display results.
+- Add history page.
+
+### Phase 6: Admin Module
+
+- Add authentication and authorization.
+- Implement standards management.
+- Add basic metrics dashboard.
+
+### Phase 7: Testing
+
+- Prepare labelled evaluation data.
+- Run unit tests.
+- Run integration tests.
+- Measure recommendation metrics.
+- Run performance tests.
+
+### Phase 8: Deployment
+
+- Deploy frontend to Vercel.
+- Deploy backend to Render.
+- Configure Supabase.
+- Test production URLs.
+- Verify authentication and CORS.
+- Run final benchmarks.
+
+---
+
+## 23. Future Enhancements
+
+The following features can be considered after the core system is complete:
+
+- OCR for scanned tender documents.
+- Clause-level evidence retrieval.
+- Hybrid keyword and vector search.
+- Better reranking models.
+- Multilingual tender support.
+- Larger validated standards catalogue.
+- Human feedback and recommendation correction.
+- Batch document processing.
+- Advanced compliance reporting.
+- Regulatory and Quality Control Order (QCO) checks.
+
+These are not required for the initial implementation.
+
+---
+
+# 24. Agentic Coding Model Instructions
+
+## 24.1 Purpose
+
+An agentic coding model will be used to implement the application by following this documentation.
+
+The coding model is a development assistant. It is not an autonomous agent inside the deployed application.
+
+It must implement the project incrementally and preserve the fixed architecture.
+
+## 24.2 Fixed Technology Decisions
+
+The coding model must follow these choices:
+
+- Frontend: HTML, CSS and vanilla JavaScript.
+- Backend: Python FastAPI.
+- Database: Supabase PostgreSQL.
+- Vector database: Supabase pgvector.
+- Embedding model: BAAI/bge-small-en-v1.5.
+- Runtime: FastEmbed.
+- Frontend deployment: Vercel.
+- Backend deployment: Render.
+- Version control: GitHub.
+
+It must not replace these technologies without explicit approval.
+
+## 24.3 Development Rules
+
+1. Read the complete project documentation before writing code.
+2. Inspect the existing repository before creating files.
+3. Follow the specified folder structure.
+4. Keep business logic separate from API routes.
+5. Keep database queries inside repository modules.
+6. Use Pydantic schemas for API validation.
+7. Store secrets in environment variables.
+8. Never expose service-role keys in frontend code.
+9. Write tests alongside implementation.
+10. Do not create unnecessary abstractions.
+11. Do not implement multi-agent architecture.
+12. Do not add an LLM dependency to the recommendation pipeline.
+13. Do not invent Indian Standard codes or titles.
+14. Do not claim recommendations are legally compliant.
+15. Document all significant implementation decisions.
+
+## 24.4 Required Development Order
+
+The coding model must implement the project in this sequence:
+
+1. Repository setup and project structure.
+2. FastAPI application and health endpoint.
+3. Supabase database schema.
+4. Standards catalogue and initial data ingestion.
+5. Embedding service.
+6. Vector search.
+7. Recommendation guardrails.
+8. Recommendation API.
+9. Document extraction.
+10. Frontend integration.
+11. Authentication and admin functionality.
+12. Recommendation history.
+13. Metrics and evaluation.
+14. Testing and deployment configuration.
+
+Do not move to the next major phase until the current phase has working tests.
+
+## 24.5 Required AGENTS.md File
+
+Create an `AGENTS.md` file in the repository root.
+
+It must contain the fixed technology stack, architecture rules, development sequence, security requirements, testing requirements and deployment instructions described above.
+
+All coding agents must read and follow this file before modifying the codebase.
+
+## 24.6 Coding Model Completion Criteria
+
+The coding model must report:
+
+- Files created or modified.
+- Features implemented.
+- Tests executed.
+- Tests passed and failed.
+- Environment variables required.
+- Database changes made.
+- Known limitations.
+- Exact commands to run the application.
+
+The coding model must never claim that a feature is complete without implementing and testing it.
+
+---
+
+# 25. Expected Project Outcome
+
+The final project will be a web-based Indian Standards Recommendation Engine that:
+
+1. Accepts technical requirements or text-based tender documents.
+2. Extracts relevant technical information.
+3. Generates semantic embeddings.
+4. Searches a Supabase vector database.
+5. Retrieves relevant Indian Standards.
+6. Applies recommendation guardrails.
+7. Displays ranked recommendations and explanations.
+8. Allows administrators to maintain the standards catalogue.
+9. Measures recommendation quality and system performance.
+10. Runs using a frontend hosted on Vercel and a backend hosted on Render.
+
+The project demonstrates practical applications of:
+
+- Artificial Intelligence.
+- Natural Language Processing.
+- Semantic Search.
+- Vector Databases.
+- Backend API Development.
+- Full-Stack Web Development.
+- Cloud Deployment.
+- Software Testing.
+- Performance Evaluation.
+
+**Final principle:** The system must prioritize reliable recommendations, transparent evidence, measurable performance and clear limitations over unnecessary AI complexity.

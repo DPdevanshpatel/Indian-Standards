@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - IS Recommendation Engine</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left"><a href="dashboard.html" class="logo-link"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span>IS Engine</span></a></div>
+        <nav class="header-nav"><a href="dashboard.html" class="nav-link">Dashboard</a><a href="history.html" class="nav-link">History</a><a href="admin.html" class="nav-link active">Admin</a></nav>
+        <div class="header-right"><span class="user-name" id="userName"></span><button class="btn btn-secondary btn-sm" id="logoutBtn">Logout</button></div>
+    </header>
+    <main class="main-content">
+        <div class="dashboard-container">
+            <section class="welcome-section"><h1>Admin Dashboard</h1><p>Manage standards catalogue and view system metrics.</p></section>
+            <section class="admin-tabs">
+                <div class="tabs"><button class="tab-btn active" data-tab="standards">Standards Catalogue</button><button class="tab-btn" data-tab="metrics">System Metrics</button></div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="standardsPane">
+                        <div class="admin-toolbar"><h2>Standards Catalogue</h2><button class="btn btn-primary" id="addStandardBtn">Add Standard</button></div>
+                        <div class="table-container"><table class="data-table" id="standardsTable"><thead><tr><th>IS Code</th><th>Title</th><th>Category</th><th>Edition</th><th>Status</th><th>Actions</th></tr></thead><tbody id="standardsTableBody"><tr><td colspan="6" class="loading-cell"><div class="spinner"></div> Loading...</td></tr></tbody></table></div>
+                        <div class="pagination" id="standardsPagination"><button class="btn btn-secondary btn-sm" id="prevStandardsPage" disabled>Previous</button><span class="page-info" id="standardsPageInfo">Page 1 of 1</span><button class="btn btn-secondary btn-sm" id="nextStandardsPage" disabled>Next</button></div>
+                    </div>
+                    <div class="tab-pane" id="metricsPane"><h2>System Metrics</h2><div class="metrics-grid" id="metricsGrid"></div><button class="btn btn-secondary" id="refreshMetricsBtn">Refresh Metrics</button></div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="footer"><p>IS Recommendation Engine v1.0.0 | Admin Panel</p></footer>
+    <div class="modal hidden" id="standardModal"><div class="modal-overlay"></div><div class="modal-content modal-large"><div class="modal-header"><h2 id="modalTitle">Add Standard</h2><button class="modal-close" id="closeStandardModal">&times;</button></div><form id="standardForm"><div class="modal-body"><input type="hidden" name="id" id="standardId"><div class="form-row"><div class="form-group"><label for="isCode">IS Code *</label><input type="text" id="isCode" name="is_code" required placeholder="IS 8112" pattern="IS\s*\d+(:?\s*\d+)?"></div><div class="form-group"><label for="status">Status *</label><select id="status" name="status" required><option value="active">Active</option><option value="withdrawn">Withdrawn</option><option value="superseded">Superseded</option><option value="under_review">Under Review</option></select></div></div><div class="form-group"><label for="title">Title *</label><input type="text" id="title" name="title" required placeholder="Standard title" maxlength="500"></div><div class="form-row"><div class="form-group"><label for="category">Category</label><input type="text" id="category" name="category" placeholder="e.g., Cement, Steel, Concrete" maxlength="100"></div><div class="form-group"><label for="edition">Edition</label><input type="text" id="edition" name="edition" placeholder="e.g., 2013" maxlength="50"></div></div><div class="form-group"><label for="description">Description</label><textarea id="description" name="description" rows="4" placeholder="Standard description" maxlength="5000"></textarea></div><div class="form-group"><label for="technicalKeywords">Technical Keywords (comma-separated)</label><input type="text" id="technicalKeywords" name="technical_keywords" placeholder="cement, opc, 43 grade, construction"><small class="form-hint">Enter keywords separated by commas</small></div><div class="form-group"><label for="sourceUrl">Source URL</label><input type="url" id="sourceUrl" name="source_url" placeholder="https://www.bis.gov.in/"></div></div><div class="modal-footer"><button type="button" class="btn btn-secondary" id="cancelStandardBtn">Cancel</button><button type="submit" class="btn btn-primary" id="saveStandardBtn"><span class="btn-text">Save</span><span class="btn-loading hidden"><span class="spinner"></span> Saving...</span></button></div></form></div></div>
+    <script src="js/config.js"></script><script src="js/api.js"></script><script src="js/auth.js"></script><script src="js/admin.js"></script>
+</body>
+</html>

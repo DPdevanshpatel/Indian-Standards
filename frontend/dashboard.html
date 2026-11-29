@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - IS Recommendation Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <a href="dashboard.html" class="logo-link">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+                <span>IS Engine</span>
+            </a>
+            <nav class="header-nav" aria-label="Main navigation">
+                <a href="dashboard.html" class="nav-link active" data-page="dashboard">Dashboard</a>
+                <a href="history.html" class="nav-link" data-page="history">History</a>
+                <a href="admin.html" class="nav-link" id="adminLink" style="display: none;" data-page="admin">Admin</a>
+            </nav>
+        </div>
+
+        <div class="header-right">
+            <div class="user-menu">
+                <button class="user-avatar" id="userAvatar" aria-label="User menu">
+                    <span id="userInitial"></span>
+                </button>
+                <div class="user-dropdown hidden" id="userDropdown">
+                    <div class="dropdown-header">
+                        <span id="dropdownUserName"></span>
+                        <small id="dropdownUserEmail"></small>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <button class="dropdown-item dropdown-danger" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="dashboard-grid">
+            <aside class="input-panel" aria-label="Input panel">
+                <section class="input-section">
+                    <div class="section-header">
+                        <h2>New Recommendation</h2>
+                        <span class="keyboard-hint" title="Ctrl+Enter to search">⌘ + Enter</span>
+                    </div>
+
+                    <div class="tabs" role="tablist" aria-label="Input method">
+                        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="text" id="tabText">Text Input</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" data-tab="document" id="tabDocument">Document Upload</button>
+                    </div>
+
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="textPane" role="tabpanel" aria-labelledby="tabText">
+                                <form id="textForm" class="input-form">
+                                    <div class="form-group">
+                                        <label for="requirement">Technical Requirement</label>
+                                        <textarea id="requirement" name="requirement" rows="8" placeholder="Enter your procurement specification (e.g., cement grade, steel grade, concrete mix, application)..." required></textarea>
+                                        <div class="form-hint-row">
+                                            <small class="form-hint">Maximum 5000 characters</small>
+                                            <small class="char-count" id="charCount"><span id="currentChars">0</span>/5000</small>
+                                        </div>
+                                    </div>
+                                    <div class="form-actions">
+                                        <button type="button" class="btn btn-secondary" id="clearBtn">Clear</button>
+                                        <button type="submit" class="btn btn-primary btn-lg" id="searchBtn">Get Recommendations</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                        <div class="tab-pane hidden" id="documentPane" role="tabpanel" aria-labelledby="tabDocument">
+                    <form id="documentForm" class="input-form" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="document">Upload Document (PDF or DOCX)</label>
+                            <div class="file-upload" id="fileUpload" tabindex="0">
+                                <input type="file" id="document" name="document" accept=".pdf,.docx" hidden>
+                                <div class="file-upload-content">
+                                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="17 8 12 3 7 8"/>
+                                        <line x1="12" y1="3" x2="12" y2="15"/>
+                                    </svg>
+                                    <p>Drag &amp; drop a file or click to browse</p>
+                                    <small>PDF, DOCX up to 5MB</small>
+                                </div>
+                            </div>
+
+                            <div id="fileSelected" class="file-selected hidden">
+                                <div class="file-info">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14 2 14 8 20 8"/>
+                                    </svg>
+                                    <span class="file-name" id="fileName"></span>
+                                </div>
+                                <button type="button" class="btn btn-ghost btn-sm" id="removeFile">Remove</button>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-lg" id="uploadBtn">Analyze Document</button>
+                        </div>
+                    </form>
+                    </div>
+                </section>
+
+                <section class="recent-searches" id="recentSearchesSection" aria-label="Recent searches">
+                    <div class="section-header">
+                        <h3>Recent Searches</h3>
+                        <a href="history.html" class="view-all-link">View all</a>
+                    </div>
+                    <div class="search-list" id="recentSearchesList">
+                        <div class="empty-recent">
+                            <p>No recent searches</p>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <section class="results-panel" aria-label="Recommendations results">
+                <div class="panel-header">
+                    <h2>Recommendations</h2>
+                    <div class="panel-actions">
+                        <button class="btn btn-ghost btn-sm" id="exportBtn" disabled title="Export results (coming soon)">Export</button>
+                    </div>
+                </div>
+
+                <div class="results-content" id="resultsContent">
+                    <div class="initial-state" id="initialState">
+                        <div class="illustration">
+                            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                            </svg>
+                        </div>
+                        <h3>Ready to Find Standards</h3>
+                        <p>Enter a technical requirement or upload a document to get AI-powered Indian Standards recommendations.</p>
+                        <div class="example-tags">
+                            <span class="example-tag" data-example="Supply of Ordinary Portland Cement (OPC) of 43 Grade for general construction work, packed in 50 kg bags.">Cement OPC 43 Grade</span>
+                            <span class="example-tag" data-example="Provide TMT reinforcement bars of Fe500 grade for reinforced concrete construction.">TMT Fe500 Rebars</span>
+                            <span class="example-tag" data-example="Ready mix concrete of M25 grade for RCC structural elements.">M25 Concrete</span>
+                            <span class="example-tag" data-example="Structural steel sections as per IS 2062 for building frame.">IS 2062 Steel</span>
+                        </div>
+                    </div>
+
+                    <div class="loading-state hidden" id="loadingState">
+                        <div class="spinner-lg"></div>
+                        <h3>Analyzing Requirements</h3>
+                        <p>Generating embeddings and searching standards database...</p>
+                        <div class="loading-steps">
+                            <div class="step active" data-step="1"><span>1</span> Text Processing</div>
+                            <div class="step" data-step="2"><span>2</span> Embedding Generation</div>
+                            <div class="step" data-step="3"><span>3</span> Vector Search</div>
+                            <div class="step" data-step="4"><span>4</span> Ranking &amp; Guardrails</div>
+                        </div>
+                    </div>
+
+                    <div class="results-container hidden" id="resultsContainer"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>IS Recommendation Engine v1.0.0</p>
+            <p class="disclaimer">Decision Support Tool — Not a substitute for expert judgement</p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
