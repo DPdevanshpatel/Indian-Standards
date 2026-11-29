@@ -1,0 +1,267 @@
+{
+  "domain": "Building and Civil Works",
+  "embedding_model": "BAAI/bge-base-en-v1.5",
+  "embedding_dimension": 768,
+  "standards": [
+    {
+      "number": "IS 456:2000",
+      "title": "Plain and Reinforced Concrete — Code of Practice",
+      "status": "Active",
+      "domain": "Building and Civil Works",
+      "clauses": [
+        {
+          "clause_ref": "Clause 5.4.1",
+          "topic": "Partial safety factors for materials",
+          "clause_text": "Specifies partial safety factors for concrete and steel reinforcement in limit state design to account for variations in material strength and construction execution.",
+          "embedding_text": "IS 456:2000 Plain and Reinforced Concrete — Code of Practice Clause 5.4.1 Partial safety factors for materials: Specifies partial safety factors for concrete and steel reinforcement in limit state design to account for variations in material strength and construction execution."
+        },
+        {
+          "clause_ref": "Clause 8.2",
+          "topic": "Durability and environmental exposure conditions",
+          "clause_text": "Classifies environmental exposure into five severity tiers from mild to extreme and links durability requirements to minimum concrete grade, maximum water-cement ratio, and minimum cementitious content.",
+          "embedding_text": "IS 456:2000 Plain and Reinforced Concrete — Code of Practice Clause 8.2 Durability and environmental exposure conditions: Classifies environmental exposure into five severity tiers from mild to extreme and links durability requirements to minimum concrete grade, maximum water-cement ratio, and minimum cementitious content."
+        },
+        {
+          "clause_ref": "Clause 26.4.1",
+          "topic": "Nominal cover to reinforcement",
+          "clause_text": "Requires nominal concrete cover over reinforcement to satisfy durability exposure requirements, fire resistance ratings, and bar size rules so steel is protected against corrosion and fire.",
+          "embedding_text": "IS 456:2000 Plain and Reinforced Concrete — Code of Practice Clause 26.4.1 Nominal cover to reinforcement: Requires nominal concrete cover over reinforcement to satisfy durability exposure requirements, fire resistance ratings, and bar size rules so steel is protected against corrosion and fire."
+        },
+        {
+          "clause_ref": "Clause 26.2.1",
+          "topic": "Development length of bars",
+          "clause_text": "Defines anchorage and development length requirements for reinforcing bars in tension and compression based on bar diameter, bar stress, and design bond stress.",
+          "embedding_text": "IS 456:2000 Plain and Reinforced Concrete — Code of Practice Clause 26.2.1 Development length of bars: Defines anchorage and development length requirements for reinforcing bars in tension and compression based on bar diameter, bar stress, and design bond stress."
+        },
+        {
+          "clause_ref": "Clause 15.1",
+          "topic": "Sampling and compressive strength acceptance criteria",
+          "clause_text": "Establishes concrete cube sampling frequency, curing, and compressive strength acceptance rules using characteristic strength thresholds and mean test strength checks.",
+          "embedding_text": "IS 456:2000 Plain and Reinforced Concrete — Code of Practice Clause 15.1 Sampling and compressive strength acceptance criteria: Establishes concrete cube sampling frequency, curing, and compressive strength acceptance rules using characteristic strength thresholds and mean test strength checks."
+        }
+      ]
+    },
+    {
+      "number": "IS 269:2015",
+      "title": "Ordinary Portland Cement — Specification",
+      "status": "Active",
+      "domain": "Building and Civil Works",
+      "clauses": [
+        {
+          "clause_ref": "Clause 5.1",
+          "topic": "Manufacture and chemical composition",
+          "clause_text": "Requires ordinary Portland cement to be manufactured from intimate blending of calcareous and argillaceous or other silica, alumina, and iron oxide materials, with permitted performance improvers and chemical limits.",
+          "embedding_text": "IS 269:2015 Ordinary Portland Cement — Specification Clause 5.1 Manufacture and chemical composition: Requires ordinary Portland cement to be manufactured from intimate blending of calcareous and argillaceous or other silica, alumina, and iron oxide materials, with permitted performance improvers and chemical limits."
+        },
+        {
+          "clause_ref": "Clause 6.1",
+          "topic": "Physical properties, setting time, and compressive strength",
+          "clause_text": "Sets physical performance requirements for fineness, setting times, soundness expansion, and early and 28-day compressive strengths across specified OPC grades.",
+          "embedding_text": "IS 269:2015 Ordinary Portland Cement — Specification Clause 6.1 Physical properties, setting time, and compressive strength: Sets physical performance requirements for fineness, setting times, soundness expansion, and early and 28-day compressive strengths across specified OPC grades."
+        },
+        {
+          "clause_ref": "Clause 7.1",
+          "topic": "Soundness and aeration testing",
+          "clause_text": "Specifies soundness testing using Le-Chatelier and autoclave methods to limit post-hardening volumetric expansion in cement.",
+          "embedding_text": "IS 269:2015 Ordinary Portland Cement — Specification Clause 7.1 Soundness and aeration testing: Specifies soundness testing using Le-Chatelier and autoclave methods to limit post-hardening volumetric expansion in cement."
+        },
+        {
+          "clause_ref": "Clause 10.1",
+          "topic": "Packaging and net mass tolerances",
+          "clause_text": "Specifies approved bag materials, standard net mass options including 50 kg bags, and permissible mass tolerances at inspection.",
+          "embedding_text": "IS 269:2015 Ordinary Portland Cement — Specification Clause 10.1 Packaging and net mass tolerances: Specifies approved bag materials, standard net mass options including 50 kg bags, and permissible mass tolerances at inspection."
+        },
+        {
+          "clause_ref": "Clause 11.1",
+          "topic": "Marking and BIS certification compliance",
+          "clause_text": "Mandates clear bag or container marking of cement grade, manufacturer identification, batch or week details, and BIS certification mark compliance where applicable.",
+          "embedding_text": "IS 269:2015 Ordinary Portland Cement — Specification Clause 11.1 Marking and BIS certification compliance: Mandates clear bag or container marking of cement grade, manufacturer identification, batch or week details, and BIS certification mark compliance where applicable."
+        }
+      ]
+    },
+    {
+      "number": "IS 12269:2013",
+      "title": "Ordinary Portland Cement, 53 Grade — Specification",
+      "status": "Superseded",
+      "domain": "Building and Civil Works",
+      "clauses": [
+        {
+          "clause_ref": "Clause 5.1",
+          "topic": "53 Grade OPC manufacturing requirements",
+          "clause_text": "Covered manufacturing controls for 53 grade ordinary Portland cement prior to consolidation into IS 269:2015.",
+          "embedding_text": "IS 12269:2013 Ordinary Portland Cement, 53 Grade — Specification Clause 5.1 53 Grade OPC manufacturing requirements: Covered manufacturing controls for 53 grade ordinary Portland cement prior to consolidation into IS 269:2015."
+        },
+        {
+          "clause_ref": "Clause 6.1",
+          "topic": "Chemical composition limits for 53 grade cement",
+          "clause_text": "Defined chemical composition limits and oxide ratios for high-strength 53 grade ordinary Portland cement.",
+          "embedding_text": "IS 12269:2013 Ordinary Portland Cement, 53 Grade — Specification Clause 6.1 Chemical composition limits for 53 grade cement: Defined chemical composition limits and oxide ratios for high-strength 53 grade ordinary Portland cement."
+        },
+        {
+          "clause_ref": "Clause 7.1",
+          "topic": "Physical and compressive strength criteria",
+          "clause_text": "Specified setting time, fineness, soundness, and 3-day, 7-day, and 28-day mortar cube compressive strength benchmarks for 53 grade cement.",
+          "embedding_text": "IS 12269:2013 Ordinary Portland Cement, 53 Grade — Specification Clause 7.1 Physical and compressive strength criteria: Specified setting time, fineness, soundness, and 3-day, 7-day, and 28-day mortar cube compressive strength benchmarks for 53 grade cement."
+        },
+        {
+          "clause_ref": "Clause 9.1",
+          "topic": "Packing, marking, and test certificate requirements",
+          "clause_text": "Set packaging, marking, and conformity test certificate obligations for 53 grade OPC consignments.",
+          "embedding_text": "IS 12269:2013 Ordinary Portland Cement, 53 Grade — Specification Clause 9.1 Packing, marking, and test certificate requirements: Set packaging, marking, and conformity test certificate obligations for 53 grade OPC consignments."
+        }
+      ]
+    },
+    {
+      "number": "IS 1786:2008",
+      "title": "High Strength Deformed Steel Bars and Wires for Concrete Reinforcement — Specification",
+      "status": "Active",
+      "domain": "Building and Civil Works",
+      "clauses": [
+        {
+          "clause_ref": "Clause 1.1",
+          "topic": "Reinforcement strength grades and scope",
+          "clause_text": "Covers deformed steel bars and wires for concrete reinforcement across strength grades including Fe 415, Fe 415D, Fe 500, Fe 500D, Fe 550, Fe 550D, and Fe 600.",
+          "embedding_text": "IS 1786:2008 High Strength Deformed Steel Bars and Wires for Concrete Reinforcement — Specification Clause 1.1 Reinforcement strength grades and scope: Covers deformed steel bars and wires for concrete reinforcement across strength grades including Fe 415, Fe 415D, Fe 500, Fe 500D, Fe 550, Fe 550D, and Fe 600."
+        },
+        {
+          "clause_ref": "Clause 4.1",
+          "topic": "Steelmaking process and bar rolling origin",
+          "clause_text": "Requires steel production by approved steelmaking processes from identified heats and prohibits re-rolling unidentified scrap or finished products like rails without documented metallurgical history.",
+          "embedding_text": "IS 1786:2008 High Strength Deformed Steel Bars and Wires for Concrete Reinforcement — Specification Clause 4.1 Steelmaking process and bar rolling origin: Requires steel production by approved steelmaking processes from identified heats and prohibits re-rolling unidentified scrap or finished products like rails without documented metallurgical history."
+        },
+        {
+          "clause_ref": "Clause 4.2",
+          "topic": "Chemical composition and carbon equivalent",
+          "clause_text": "Specifies ladle analysis chemical limits and carbon equivalent limits to control weldability, ductility, and impurity levels in reinforcing steel.",
+          "embedding_text": "IS 1786:2008 High Strength Deformed Steel Bars and Wires for Concrete Reinforcement — Specification Clause 4.2 Chemical composition and carbon equivalent: Specifies ladle analysis chemical limits and carbon equivalent limits to control weldability, ductility, and impurity levels in reinforcing steel."
+        },
+        {
+          "clause_ref": "Clause 5.1",
+          "topic": "Bond requirements and deformation geometry",
+          "clause_text": "Establishes bond performance and surface rib geometry rules, including longitudinal and transverse ribs and pull-out test conditions.",
+          "embedding_text": "IS 1786:2008 High Strength Deformed Steel Bars and Wires for Concrete Reinforcement — Specification Clause 5.1 Bond requirements and deformation geometry: Establishes bond performance and surface rib geometry rules, including longitudinal and transverse ribs and pull-out test conditions."
+        },
+        {
+          "clause_ref": "Clause 6.3",
+          "topic": "Effective cross-sectional area and mass per metre",
+          "clause_text": "Defines nominal bar size, effective cross-sectional area, and mass per metre length tolerances for deformed reinforcement.",
+          "embedding_text": "IS 1786:2008 High Strength Deformed Steel Bars and Wires for Concrete Reinforcement — Specification Clause 6.3 Effective cross-sectional area and mass per metre: Defines nominal bar size, effective cross-sectional area, and mass per metre length tolerances for deformed reinforcement."
+        }
+      ]
+    },
+    {
+      "number": "IS 800:2007",
+      "title": "General Construction in Steel — Code of Practice",
+      "status": "Active",
+      "domain": "Building and Civil Works",
+      "clauses": [
+        {
+          "clause_ref": "Clause 3.7",
+          "topic": "Classification of cross-sections",
+          "clause_text": "Classifies steel sections as plastic, compact, semi-compact, or slender based on width-to-thickness ratios of compression elements to govern local buckling and moment capacity.",
+          "embedding_text": "IS 800:2007 General Construction in Steel — Code of Practice Clause 3.7 Classification of cross-sections: Classifies steel sections as plastic, compact, semi-compact, or slender based on width-to-thickness ratios of compression elements to govern local buckling and moment capacity."
+        },
+        {
+          "clause_ref": "Clause 3.8",
+          "topic": "Maximum effective slenderness ratio",
+          "clause_text": "Sets maximum effective slenderness limits for tension members, compression members, and bracing elements to control buckling and vibration.",
+          "embedding_text": "IS 800:2007 General Construction in Steel — Code of Practice Clause 3.8 Maximum effective slenderness ratio: Sets maximum effective slenderness limits for tension members, compression members, and bracing elements to control buckling and vibration."
+        },
+        {
+          "clause_ref": "Clause 5.4.1",
+          "topic": "Partial safety factors for structural steel and connections",
+          "clause_text": "Prescribes material and connection partial safety factors for yielding, ultimate rupture, bolted joints, and shop versus site welds in limit state design.",
+          "embedding_text": "IS 800:2007 General Construction in Steel — Code of Practice Clause 5.4.1 Partial safety factors for structural steel and connections: Prescribes material and connection partial safety factors for yielding, ultimate rupture, bolted joints, and shop versus site welds in limit state design."
+        },
+        {
+          "clause_ref": "Clause 10.3",
+          "topic": "Bearing-type bolted connections",
+          "clause_text": "Governs design shear and bearing capacity, fastener grades, and edge/end distance and pitch rules for bearing-type bolted steel joints.",
+          "embedding_text": "IS 800:2007 General Construction in Steel — Code of Practice Clause 10.3 Bearing-type bolted connections: Governs design shear and bearing capacity, fastener grades, and edge/end distance and pitch rules for bearing-type bolted steel joints."
+        },
+        {
+          "clause_ref": "Clause 10.5",
+          "topic": "Welds and welding design requirements",
+          "clause_text": "Specifies design rules, minimum weld sizes, effective throat thickness, and strength checks for fillet and butt welds in structural steelwork.",
+          "embedding_text": "IS 800:2007 General Construction in Steel — Code of Practice Clause 10.5 Welds and welding design requirements: Specifies design rules, minimum weld sizes, effective throat thickness, and strength checks for fillet and butt welds in structural steelwork."
+        }
+      ]
+    },
+    {
+      "number": "IS 1893 (Part 1):2016",
+      "title": "Criteria for Earthquake Resistant Design of Structures — Part 1: General Provisions and Buildings",
+      "status": "Active",
+      "domain": "Building and Civil Works",
+      "clauses": [
+        {
+          "clause_ref": "Clause 6.4.2",
+          "topic": "Seismic zones and zone factor",
+          "clause_text": "Divides India into seismic zones and assigns seismic zone factors representing design ground shaking intensity for structural analysis.",
+          "embedding_text": "IS 1893 (Part 1):2016 Criteria for Earthquake Resistant Design of Structures — Part 1: General Provisions and Buildings Clause 6.4.2 Seismic zones and zone factor: Divides India into seismic zones and assigns seismic zone factors representing design ground shaking intensity for structural analysis."
+        },
+        {
+          "clause_ref": "Clause 6.4.5",
+          "topic": "Design acceleration response spectrum",
+          "clause_text": "Defines spectral acceleration curves as a function of fundamental natural period and soil type for equivalent static and dynamic seismic analysis.",
+          "embedding_text": "IS 1893 (Part 1):2016 Criteria for Earthquake Resistant Design of Structures — Part 1: General Provisions and Buildings Clause 6.4.5 Design acceleration response spectrum: Defines spectral acceleration curves as a function of fundamental natural period and soil type for equivalent static and dynamic seismic analysis."
+        },
+        {
+          "clause_ref": "Clause 7.2.1",
+          "topic": "Design seismic base shear",
+          "clause_text": "Specifies calculation of total horizontal design base shear from the horizontal seismic coefficient and seismic weight of the building.",
+          "embedding_text": "IS 1893 (Part 1):2016 Criteria for Earthquake Resistant Design of Structures — Part 1: General Provisions and Buildings Clause 7.2.1 Design seismic base shear: Specifies calculation of total horizontal design base shear from the horizontal seismic coefficient and seismic weight of the building."
+        },
+        {
+          "clause_ref": "Clause 7.2.2",
+          "topic": "Building importance factor",
+          "clause_text": "Assigns importance factors based on occupancy category and post-earthquake functional or hazardous significance of the building.",
+          "embedding_text": "IS 1893 (Part 1):2016 Criteria for Earthquake Resistant Design of Structures — Part 1: General Provisions and Buildings Clause 7.2.2 Building importance factor: Assigns importance factors based on occupancy category and post-earthquake functional or hazardous significance of the building."
+        },
+        {
+          "clause_ref": "Clause 7.2.6",
+          "topic": "Response reduction factor",
+          "clause_text": "Specifies response reduction factors for structural framing systems based on ductility, overstrength, and detailing level.",
+          "embedding_text": "IS 1893 (Part 1):2016 Criteria for Earthquake Resistant Design of Structures — Part 1: General Provisions and Buildings Clause 7.2.6 Response reduction factor: Specifies response reduction factors for structural framing systems based on ductility, overstrength, and detailing level."
+        }
+      ]
+    },
+    {
+      "number": "IS 13920:2016",
+      "title": "Ductile Design and Detailing of Reinforced Concrete Structures Subjected to Seismic Forces — Code of Practice",
+      "status": "Active",
+      "domain": "Building and Civil Works",
+      "clauses": [
+        {
+          "clause_ref": "Clause 5.2",
+          "topic": "Applicability across seismic zones",
+          "clause_text": "Defines when ductile design and detailing provisions apply to reinforced concrete structures in seismic zones.",
+          "embedding_text": "IS 13920:2016 Ductile Design and Detailing of Reinforced Concrete Structures Subjected to Seismic Forces — Code of Practice Clause 5.2 Applicability across seismic zones: Defines when ductile design and detailing provisions apply to reinforced concrete structures in seismic zones."
+        },
+        {
+          "clause_ref": "Clause 6.1",
+          "topic": "General dimensional and reinforcement rules for beams",
+          "clause_text": "Sets minimum width, aspect ratio limits, and longitudinal reinforcement ratios for flexural members in ductile frames.",
+          "embedding_text": "IS 13920:2016 Ductile Design and Detailing of Reinforced Concrete Structures Subjected to Seismic Forces — Code of Practice Clause 6.1 General dimensional and reinforcement rules for beams: Sets minimum width, aspect ratio limits, and longitudinal reinforcement ratios for flexural members in ductile frames."
+        },
+        {
+          "clause_ref": "Clause 6.3",
+          "topic": "Transverse hoop and stirrup detailing in beams",
+          "clause_text": "Specifies closed stirrup and hoop spacing, hook anchorage details, and confinement rules near beam ends and potential plastic hinge regions.",
+          "embedding_text": "IS 13920:2016 Ductile Design and Detailing of Reinforced Concrete Structures Subjected to Seismic Forces — Code of Practice Clause 6.3 Transverse hoop and stirrup detailing in beams: Specifies closed stirrup and hoop spacing, hook anchorage details, and confinement rules near beam ends and potential plastic hinge regions."
+        },
+        {
+          "clause_ref": "Clause 7.3",
+          "topic": "Special confining reinforcement in columns",
+          "clause_text": "Governs special transverse confining reinforcement, tie spacing, and confinement lengths in columns to sustain inelastic cyclic deformation.",
+          "embedding_text": "IS 13920:2016 Ductile Design and Detailing of Reinforced Concrete Structures Subjected to Seismic Forces — Code of Practice Clause 7.3 Special confining reinforcement in columns: Governs special transverse confining reinforcement, tie spacing, and confinement lengths in columns to sustain inelastic cyclic deformation."
+        },
+        {
+          "clause_ref": "Clause 8.1",
+          "topic": "Beam-column joint detailing and shear",
+          "clause_text": "Specifies reinforcement continuity, joint shear checks, and splicing restrictions at beam-column junctions to prevent brittle joint failure.",
+          "embedding_text": "IS 13920:2016 Ductile Design and Detailing of Reinforced Concrete Structures Subjected to Seismic Forces — Code of Practice Clause 8.1 Beam-column joint detailing and shear: Specifies reinforcement continuity, joint shear checks, and splicing restrictions at beam-column junctions to prevent brittle joint failure."
+        }
+      ]
+    }
+  ]
+}
